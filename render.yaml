@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: bidpulse-api
+    runtime: docker
+    dockerfilePath: ./src/BidPulse.Api/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: UseInMemoryDatabase
+        value: "false"
+      - key: ConnectionStrings__DefaultConnection
+        fromDatabase:
+          name: bidpulse-db
+          property: connectionString
+      - key: Jwt__SecretKey
+        generateValue: true
+      - key: Gemini__ApiKey
+        sync: false
+      - key: MercadoPublico__Ticket
+        sync: false
+      - key: Webhook__Url
+        sync: false
+
+databases:
+  - name: bidpulse-db
+    databaseName: bidpulse
+    user: bidpulse_user
+    plan: free

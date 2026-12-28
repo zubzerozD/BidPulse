@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ShieldCheck, Sparkles, UserCheck, Lock, Mail, User } from "lucide-react";
 import { api } from "../services/api";
-import type { AuthResponse, UserRole } from "../types";
+import type { AuthResponse } from "../types";
 
 interface AuthViewProps {
   onAuthenticated: (auth: AuthResponse) => void;
@@ -12,7 +12,6 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("admin@bidpulse.cl");
   const [password, setPassword] = useState("Admin123!");
-  const [role, setRole] = useState<UserRole>("Analyst");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -24,7 +23,7 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
       const response =
         mode === "login"
           ? await api.login(email, password)
-          : await api.register(fullName, email, password, role);
+          : await api.register(fullName, email, password);
       onAuthenticated(response);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error de autenticación");
@@ -178,22 +177,6 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
                 />
               </div>
             </div>
-
-            {mode === "register" && (
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Rol asignado
-                </label>
-                <select
-                  value={role}
-                  onChange={(e) => setRole(e.target.value as UserRole)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                >
-                  <option value="Analyst">Analista (Consulta y gestión)</option>
-                  <option value="Admin">Admin (Ingesta, reglas y Webhook)</option>
-                </select>
-              </div>
-            )}
 
             <button
               type="submit"

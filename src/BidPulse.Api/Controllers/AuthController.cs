@@ -12,7 +12,7 @@ namespace BidPulse.Api.Controllers;
 public sealed class AuthController(IAuthService authService) : ControllerBase
 {
     /// <summary>
-    /// Registra un nuevo usuario (Admin o Analyst) y retorna un Access Token JWT.
+    /// Registra un nuevo usuario con rol Analyst y retorna un Access Token JWT.
     /// </summary>
     [HttpPost("register")]
     [AllowAnonymous]

@@ -1,6 +1,7 @@
 using BidPulse.Application.Common.Interfaces;
 using BidPulse.Application.DTOs;
 using BidPulse.Domain.Entities;
+using BidPulse.Domain.Enums;
 using BidPulse.Domain.Exceptions;
 using FluentValidation;
 
@@ -30,7 +31,8 @@ public sealed class AuthService(
         }
 
         var passwordHash = passwordHasher.Hash(request.Password);
-        var user = new User(request.FullName, request.Email, passwordHash, request.Role);
+        // El registro es público: el rol nunca lo decide quien se registra.
+        var user = new User(request.FullName, request.Email, passwordHash, UserRole.Analyst);
 
         await userRepository.AddAsync(user, ct);
         await userRepository.SaveChangesAsync(ct);

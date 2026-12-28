@@ -49,7 +49,7 @@ public sealed class AiAndValidatorsTests
         bool expectedValid)
     {
         var validator = new RegisterRequestValidator();
-        var result = validator.Validate(new RegisterRequest(fullName, email, password, UserRole.Analyst));
+        var result = validator.Validate(new RegisterRequest(fullName, email, password));
 
         result.IsValid.Should().Be(expectedValid);
     }

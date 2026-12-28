@@ -8,7 +8,6 @@ import type {
   OpportunitySummary,
   PagedResult,
   SyncResult,
-  UserRole,
 } from "../types";
 
 const API_BASE_URL = (import.meta.env.VITE_API_URL as string | undefined) || "";
@@ -66,10 +65,10 @@ export const api = {
       body: JSON.stringify({ email, password }),
     }),
 
-  register: (fullName: string, email: string, password: string, role: UserRole) =>
+  register: (fullName: string, email: string, password: string) =>
     request<AuthResponse>("/api/auth/register", {
       method: "POST",
-      body: JSON.stringify({ fullName, email, password, role }),
+      body: JSON.stringify({ fullName, email, password }),
     }),
 
   getOpportunities: (

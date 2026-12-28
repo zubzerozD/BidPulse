@@ -1,3 +1,4 @@
+using System.Text.Json;
 using BidPulse.Application.Common.Interfaces;
 using BidPulse.Application.DTOs;
 using BidPulse.Application.Services;
@@ -42,7 +43,7 @@ public sealed class AuthServiceTests
             .ReturnsAsync(true);
 
         var sut = CreateSut();
-        var request = new RegisterRequest("Carlos Admin", "admin@bidpulse.cl", "Secret123!", UserRole.Admin);
+        var request = new RegisterRequest("Carlos Admin", "admin@bidpulse.cl", "Secret123!");
 
         // Act
         Func<Task> act = () => sut.RegisterAsync(request);
@@ -50,6 +51,30 @@ public sealed class AuthServiceTests
         // Assert
         await act.Should().ThrowAsync<ConflictException>();
         _userRepoMock.Verify(r => r.AddAsync(It.IsAny<User>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task AuthService_Register_ShouldAssignAnalystRole_WhenPayloadRequestsAdmin()
+    {
+        // Arrange
+        const string json = """
+            {"fullName":"Usuario Externo","email":"externo@bidpulse.cl","password":"Secret123!","role":"Admin"}
+            """;
+        var request = JsonSerializer.Deserialize<RegisterRequest>(
+            json, new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+
+        User? savedUser = null;
+        _userRepoMock.Setup(r => r.AddAsync(It.IsAny<User>(), It.IsAny<CancellationToken>()))
+            .Callback<User, CancellationToken>((user, _) => savedUser = user);
+
+        var sut = CreateSut();
+
+        // Act
+        var response = await sut.RegisterAsync(request);
+
+        // Assert
+        savedUser!.Role.Should().Be(UserRole.Analyst);
+        response.User.Role.Should().Be("Analyst");
     }
 
     [Fact]

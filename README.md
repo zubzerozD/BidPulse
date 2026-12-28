@@ -132,7 +132,7 @@ npm run dev
 
 | Método | Ruta | Rol | Descripción |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Público | Registra un usuario y retorna JWT Bearer |
+| `POST` | `/api/auth/register` | Público | Registra un usuario con rol `Analyst` y retorna JWT Bearer |
 | `POST` | `/api/auth/login` | Público | Valida credenciales con BCrypt y emite JWT |
 | `GET` | `/api/auth/me` | Autenticado | Perfil del usuario actual |
 | `GET` | `/api/opportunities` | `Admin`, `Analyst` | Listado paginado con filtros `minScore`, `status` y `search` |

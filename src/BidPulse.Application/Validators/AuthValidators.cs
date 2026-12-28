@@ -21,9 +21,6 @@ public sealed class RegisterRequestValidator : AbstractValidator<RegisterRequest
             .NotEmpty().WithMessage("La contraseña es obligatoria.")
             .MinimumLength(6).WithMessage("La contraseña debe tener al menos 6 caracteres.")
             .MaximumLength(100);
-
-        RuleFor(x => x.Role)
-            .IsInEnum().WithMessage("El rol especificado no es válido (Admin o Analyst).");
     }
 }
 

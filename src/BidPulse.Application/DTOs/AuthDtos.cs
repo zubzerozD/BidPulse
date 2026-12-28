@@ -1,12 +1,9 @@
-using BidPulse.Domain.Enums;
-
 namespace BidPulse.Application.DTOs;
 
 public sealed record RegisterRequest(
     string FullName,
     string Email,
-    string Password,
-    UserRole Role = UserRole.Analyst);
+    string Password);
 
 public sealed record LoginRequest(
     string Email,
